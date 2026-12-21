@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Studies</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="ornament">&#119070;</div>
+    <h1>Music Studies</h1>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div id="notation-toggle" role="radiogroup" aria-label="Notation">
+        <span class="toggle-title">Notation</span>
+        <label><input type="radio" name="notation" value="letters" checked><span>A B C</span></label>
+        <label><input type="radio" name="notation" value="solfege"><span>Do Re Mi</span></label>
+        <label><input type="radio" name="notation" value="violin"><span>Violin</span></label>
+        <label><input type="radio" name="notation" value="guitar"><span>Guitar</span></label>
+      </div>
+
+      <input type="text" id="song-title" placeholder="Untitled song" aria-label="Song title" autocomplete="off" spellcheck="false">
+
+      <div id="sheet-container">
+        <svg id="sheet"></svg>
+      </div>
+
+      <div id="tab-controls" hidden>
+        <button id="tab-prev">&#9666; Previous position</button>
+        <button id="tab-next">Next position &#9656;</button>
+        <span id="tab-status"></span>
+      </div>
+
+      <div id="text-entry">
+        <input type="text" id="note-text" autocomplete="off" spellcheck="false">
+        <button id="add-notes" class="primary">Add notes</button>
+      </div>
+      <div id="note-text-error" role="alert"></div>
+
+      <div id="actions">
+        <button id="new-line">New line</button>
+        <button id="save-song" class="primary">Save song</button>
+        <button id="clear" class="quiet">Clear</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Saved songs</h2>
+      <ul id="song-list"></ul>
+    </section>
+  </main>
+
+  <footer>&#9833; &#9834; &#9835; &#9836;</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

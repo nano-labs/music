@@ -1,0 +1,382 @@
+/* --- Classic music theme: dark wood, aged paper, ink and gold --- */
+:root {
+  --wood-dark: #2a1a12;
+  --wood: #4a2c1d;
+  --paper: #f6ecd6;
+  --paper-edge: #e8d8b4;
+  --ink: #2b211a;
+  --ink-soft: #6b5a48;
+  --burgundy: #7a1f2b;
+  --burgundy-dark: #5c1520;
+  --gold: #c9a24a;
+  --gold-light: #e6c97a;
+  --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--serif);
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at top, rgba(201, 162, 74, 0.15), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.04) 0 2px, transparent 2px 9px),
+    linear-gradient(160deg, var(--wood) 0%, var(--wood-dark) 100%);
+  background-attachment: fixed;
+}
+
+/* --- Header --- */
+header {
+  text-align: center;
+  padding: 2.5rem 1rem 1.5rem;
+  color: var(--gold-light);
+}
+
+.ornament {
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--gold);
+}
+
+h1 {
+  margin: 0.3rem 0 0;
+  font-size: 2.8rem;
+  font-weight: normal;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+
+/* --- Layout --- */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem 2rem;
+}
+
+.panel {
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper-edge) 100%);
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow:
+    0 0 0 4px var(--wood-dark),
+    0 0 0 5px var(--gold),
+    0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-weight: normal;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--burgundy);
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 0.4rem;
+}
+
+/* --- Notation toggle (segmented control) --- */
+#notation-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.toggle-title {
+  margin-right: 0.5rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+#notation-toggle label {
+  cursor: pointer;
+}
+
+#notation-toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#notation-toggle label span {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+  color: var(--ink);
+  transition: background 0.15s, color 0.15s;
+}
+
+#notation-toggle label:hover span {
+  background: rgba(201, 162, 74, 0.25);
+}
+
+#notation-toggle input:checked + span {
+  background: var(--burgundy);
+  border-color: var(--burgundy-dark);
+  color: var(--gold-light);
+}
+
+#notation-toggle input:focus-visible + span {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 2px;
+}
+
+/* --- Song title (engraved above the sheet) --- */
+#song-title {
+  display: block;
+  width: 100%;
+  margin: 0.5rem 0 1rem;
+  padding: 0.2rem 0;
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid transparent;
+}
+
+#song-title::placeholder {
+  color: #b8a588;
+}
+
+#song-title:hover {
+  border-bottom-color: var(--paper-edge);
+}
+
+#song-title:focus {
+  outline: none;
+  border-bottom-color: var(--gold);
+}
+
+/* --- Sheet --- */
+#sheet-container {
+  overflow-x: auto;
+  background:
+    radial-gradient(ellipse at center, transparent 60%, rgba(139, 100, 40, 0.12) 100%),
+    #fbf5e6;
+  border: 1px solid var(--paper-edge);
+  border-radius: 2px;
+  box-shadow: inset 0 0 20px rgba(139, 100, 40, 0.15);
+}
+
+#sheet {
+  display: block;
+  cursor: crosshair;
+}
+
+.staff-line {
+  stroke: var(--ink);
+  stroke-width: 1;
+  opacity: 0.75;
+}
+
+.note {
+  fill: var(--ink);
+}
+
+.clef {
+  fill: var(--ink);
+  pointer-events: none;
+}
+
+.note-label {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-style: italic;
+  fill: var(--burgundy);
+  text-anchor: middle;
+}
+
+.tab-string-name {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-style: italic;
+  fill: var(--ink-soft);
+  dominant-baseline: central;
+}
+
+.tab-fret {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: bold;
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.tab-fret-bg {
+  fill: #fbf5e6;
+}
+
+/* --- Guitar tab position controls --- */
+#tab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+#tab-controls[hidden] {
+  display: none;
+}
+
+#tab-status {
+  margin-left: 0.5rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* --- Inputs & buttons --- */
+#text-entry {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+#note-text {
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0.8rem;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  color: var(--ink);
+  background: #fffaf0;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+}
+
+#note-text::placeholder {
+  color: #a8957a;
+  font-style: italic;
+}
+
+#note-text:focus {
+  outline: none;
+  border-color: var(--burgundy);
+  box-shadow: 0 0 0 3px rgba(122, 31, 43, 0.15);
+}
+
+#note-text-error {
+  min-height: 1.4rem;
+  margin-top: 0.3rem;
+  color: var(--burgundy);
+  font-style: italic;
+}
+
+#actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+button {
+  padding: 0.5rem 1.2rem;
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--ink);
+  background: linear-gradient(180deg, #fffaf0, var(--paper-edge));
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.15s;
+}
+
+button:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button.primary {
+  color: var(--gold-light);
+  background: linear-gradient(180deg, var(--burgundy), var(--burgundy-dark));
+  border-color: var(--burgundy-dark);
+}
+
+button.quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+button.quiet:hover {
+  color: var(--burgundy);
+  box-shadow: none;
+}
+
+/* --- Saved songs --- */
+#song-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#song-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.25rem;
+  border-bottom: 1px dotted var(--gold);
+}
+
+#song-list li:last-child {
+  border-bottom: none;
+}
+
+#song-list .song-name {
+  flex: 1;
+  font-size: 1.1rem;
+}
+
+#song-list .song-name::before {
+  content: "♪ ";
+  color: var(--burgundy);
+}
+
+#song-list .song-count {
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+#song-list .empty {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+#song-list button {
+  padding: 0.25rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+/* --- Footer --- */
+footer {
+  text-align: center;
+  padding: 0 0 2rem;
+  color: var(--gold);
+  letter-spacing: 1em;
+  opacity: 0.6;
+}
