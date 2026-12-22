@@ -19,17 +19,17 @@ Then open <http://localhost:8000>.
 - **Music sheet**: a treble-clef staff with no width limit. Click to add a note; notes snap to evenly spaced positions and to the nearest line or space. Clicking a filled position moves that note.
 - **New line**: adds another staff below the current one.
 - **Notations**: note names are shown under the staff in one of these:
-  - Letters: `C D E F G A B`
+  - Letter names: `C D E F G A B`
   - Solfège: `Do Re Mi Fa Sol La Ti`
-  - Violin: string + finger in first position, e.g. `A0`, `A1`
-  - Guitar: string + fret, e.g. `La2`, `mi3`. With Guitar selected, the sheet becomes a guitar tab.
+  - Violin fingering: string + finger in first position, e.g. `A0`, `A1`
+  - Guitar tablature: string + fret, e.g. `La2`, `mi3`. With it selected, the sheet becomes a guitar tab.
 - **Typing notes**: type notes in the selected notation and press Enter to add them after the last note.
-  - Letters/solfège: `C D E` or `C5 G4` (with octave)
-  - Violin: `G0 D1 A0`
-  - Guitar: `Mi0 La2 Ti0 mi3`. `Mi` is the low string and `mi` the high one.
+  - Letter names / solfège: `C D E` or `C5 G4` (with octave)
+  - Violin fingering: `G0 D1 A0`
+  - Guitar tablature: `Mi0 La2 Ti0 mi3`. `Mi` is the low string and `mi` the high one.
 - **Guitar tab**:
   - Click a string to place an open note; click it again to move up a fret.
-  - **Previous / Next position** moves the whole song so it starts at another place on the neck where its first note can be played.
+  - **Move octave up / down** moves the whole song one octave, starting on the lowest fret that can play the first note (e.g. `Mi0` → `Re2` → `mi0`).
 - **Song title**: editable, shown above the sheet.
 - **Saving**:
   - The page saves itself in the browser's local storage and comes back after a refresh.

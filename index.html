@@ -16,10 +16,10 @@
     <section class="panel">
       <div id="notation-toggle" role="radiogroup" aria-label="Notation">
         <span class="toggle-title">Notation</span>
-        <label><input type="radio" name="notation" value="letters" checked><span>A B C</span></label>
-        <label><input type="radio" name="notation" value="solfege"><span>Do Re Mi</span></label>
-        <label><input type="radio" name="notation" value="violin"><span>Violin</span></label>
-        <label><input type="radio" name="notation" value="guitar"><span>Guitar</span></label>
+        <label><input type="radio" name="notation" value="letters" checked><span>Letter names</span></label>
+        <label><input type="radio" name="notation" value="solfege"><span>Solfège</span></label>
+        <label><input type="radio" name="notation" value="violin"><span>Violin fingering</span></label>
+        <label><input type="radio" name="notation" value="guitar"><span>Guitar tablature</span></label>
       </div>
 
       <input type="text" id="song-title" placeholder="Untitled song" aria-label="Song title" autocomplete="off" spellcheck="false">
@@ -29,8 +29,8 @@
       </div>
 
       <div id="tab-controls" hidden>
-        <button id="tab-prev">&#9666; Previous position</button>
-        <button id="tab-next">Next position &#9656;</button>
+        <button id="tab-prev">&#9662; Move octave down</button>
+        <button id="tab-next">Move octave up &#9652;</button>
         <span id="tab-status"></span>
       </div>
 

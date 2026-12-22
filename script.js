@@ -248,7 +248,7 @@ function fretToStep(string, fret) {
   return TOP_LINE_INDEX - semitoneToIndex(GUITAR_STRINGS[string].semitone + fret);
 }
 
-// --- Move the whole tab to another position of the first note ---
+// --- Move the whole tab an octave up or down ---
 // All places on the neck where a note name (e.g. any "E") can be played,
 // lowest pitch first, then lowest fret first: Mi0, Re2, La7, Mi12, mi0, Ti5, ...
 function positionsOfLetter(letter) {
@@ -297,17 +297,20 @@ function tabAtPosition(first, target) {
   return moved;
 }
 
+// Moves the song one octave (direction = 1 up, -1 down), placing the first
+// note on the lowest fret that can play it, e.g. Mi0 -> Re2 -> mi0.
 function moveTab(direction) {
   const first = firstNoteOfSong();
   const pos = first && guitarPosition(first);
   if (!pos) return;
   const index = stepToIndex(first.step);
-  const list = positionsOfLetter(((index % 7) + 7) % 7);
-  let i = list.findIndex((p) => p.string === pos.string && p.fret === pos.fret);
+  const target = index + 7 * direction; // one octave up or down
 
-  // Skip positions where some note of the song can't be played
-  for (i += direction; i >= 0 && i < list.length; i += direction) {
-    const moved = tabAtPosition(first, list[i]);
+  // Places for the first note in the new octave, lowest fret first;
+  // skip any where some note of the song can't be played.
+  const candidates = positionsOfLetter(((index % 7) + 7) % 7).filter((p) => p.index === target);
+  for (const candidate of candidates) {
+    const moved = tabAtPosition(first, candidate);
     if (moved) {
       notes = moved;
       saveState();
@@ -315,7 +318,7 @@ function moveTab(direction) {
       return;
     }
   }
-  tabStatus.textContent = direction > 0 ? "No higher position" : "No lower position";
+  tabStatus.textContent = direction > 0 ? "Can't move an octave higher" : "Can't move an octave lower";
 }
 
 const tabControls = document.getElementById("tab-controls");
