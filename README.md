@@ -34,12 +34,13 @@ Then open <http://localhost:8000>.
 - **Saving**:
   - The page saves itself in the browser's local storage and comes back after a refresh.
   - **Save song** stores the current song under a name. You can load or delete saved songs from the list.
+  - **Export** downloads the current song as a `.json` file; **Import** loads one back (e.g. to share songs or move them to another browser).
 
 ## Limitations
 
 - Only natural notes (no sharps or flats) and no rhythm/durations yet.
 - No ledger lines for notes above or below the staff.
-- Data lives only in the current browser's local storage.
+- Saved data lives in the current browser's local storage; use Export to keep a copy.
 
 ## Files
 

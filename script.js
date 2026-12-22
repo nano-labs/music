@@ -616,6 +616,60 @@ textInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") addNotesFromText();
 });
 
+// --- Import / export (JSON file) ---
+const FILE_FORMAT = "music-studies-song";
+
+document.getElementById("export-song").addEventListener("click", () => {
+  const title = titleInput.value.trim() || "Untitled song";
+  const data = { format: FILE_FORMAT, version: 1, title, rowCount, notes: normalizeNotes(notes) };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `${title.replace(/[\\/:*?"<>|]+/g, "_")}.json`;
+  link.click();
+  URL.revokeObjectURL(link.href);
+});
+
+const importFile = document.getElementById("import-file");
+document.getElementById("import-song").addEventListener("click", () => importFile.click());
+
+// Checks a file's contents and returns a clean song, or throws with a message.
+function readSongFile(data) {
+  if (!data || data.format !== FILE_FORMAT || !Array.isArray(data.notes)) {
+    throw new Error("This isn't a Music Studies song file.");
+  }
+  const isInt = (v) => Number.isInteger(v);
+  for (const n of data.notes) {
+    const ok = n && isInt(n.slot) && n.slot >= 0 && isInt(n.step) && n.step >= MIN_STEP && n.step <= MAX_STEP
+      && (n.row === undefined || (isInt(n.row) && n.row >= 0))
+      && (n.string === undefined || (isInt(n.string) && n.string >= 0 && n.string < GUITAR_STRINGS.length));
+    if (!ok) throw new Error("The song file has an invalid note.");
+  }
+  const songNotes = normalizeNotes(data.notes);
+  return {
+    title: typeof data.title === "string" ? data.title : "",
+    notes: songNotes,
+    rowCount: Math.max(isInt(data.rowCount) ? data.rowCount : 1, 1, ...songNotes.map((n) => n.row + 1)),
+  };
+}
+
+importFile.addEventListener("change", async () => {
+  const file = importFile.files[0];
+  importFile.value = ""; // allow importing the same file again
+  if (!file) return;
+  try {
+    const song = readSongFile(JSON.parse(await file.text()));
+    if (notes.length && !confirm(`Import "${song.title || file.name}"? Notes on the sheet will be replaced.`)) return;
+    notes = song.notes;
+    rowCount = song.rowCount;
+    titleInput.value = song.title;
+    saveState();
+    render();
+  } catch (err) {
+    alert(err instanceof SyntaxError ? "Couldn't read the file: it isn't valid JSON." : err.message);
+  }
+});
+
 window.addEventListener("resize", render);
 loadState();
 updateTextInputHint();
